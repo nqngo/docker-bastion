@@ -37,13 +37,10 @@ jobs:
 
           cat versions.txt
 
-          OPENSSH_SERVER_VER=$(grep -o 'openssh-server-[0-9].*' versions.txt | head -n1 | awk '{print $1}')
-          OPENSSH_CLIENT_VER=$(grep -o 'openssh-client-[0-9].*' versions.txt | head -n1 | awk '{print $1}')
-          if [ -z "$OPENSSH_CLIENT_VER" ]; then
-            OPENSSH_CLIENT_VER=$(grep -o 'openssh-client-default-[0-9].*' versions.txt | head -n1 | awk '{print $1}')
-          fi
-          GNUPG_VER=$(grep -o 'gnupg-.*' versions.txt | awk '{print $1}')
-          CURL_VER=$(grep -o 'curl-.*' versions.txt | awk '{print $1}')
+          OPENSSH_SERVER_VER=$(grep -m1 -oE '^openssh-server-[0-9][^ ]*' versions.txt)
+          OPENSSH_CLIENT_VER=$(grep -m1 -oE '^openssh-client(-default)?-[0-9][^ ]*' versions.txt)
+          GNUPG_VER=$(grep -m1 -oE '^gnupg-[0-9][^ ]*' versions.txt)
+          CURL_VER=$(grep -m1 -oE '^curl-[0-9][^ ]*' versions.txt)
 
           echo "OPENSSH_SERVER_VER=$OPENSSH_SERVER_VER" >> "$GITHUB_ENV"
           echo "OPENSSH_CLIENT_VER=$OPENSSH_CLIENT_VER" >> "$GITHUB_ENV"
